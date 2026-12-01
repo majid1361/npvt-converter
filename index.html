@@ -222,11 +222,67 @@ td.link-cell{max-width:560px;overflow:hidden;white-space:nowrap;text-overflow:el
 body::before, body::after, .orb, .hero-copy::before, .hero-panel::before, .terminal-card::before, .dropzone::after { display: none !important; animation: none !important; }
 * { backdrop-filter: none !important; }
 body { background: #060d09 !important; }
+/* Compact single-workflow interface */
+:root{color-scheme:light}
+body{background:#f4f7f4!important;color:#17231b;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body:before,body:after,.orb{display:none!important}
+.wrap{width:min(1120px,calc(100% - 32px));padding:28px 0 40px}
+.mode-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(240px,360px);gap:14px;align-items:center;margin-bottom:22px}
+.mode-bar h1{margin:0;color:#163322;font:700 22px/1.2 system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:-.03em;text-shadow:none}
+.mode-bar label{color:#40584a;font-size:13px;font-weight:650}
+.mode-bar select{width:100%;min-height:44px;border:1px solid #cbd6ce;border-radius:10px;background:#fff;color:#18291e;padding:9px 12px;font:500 14px system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.mode-bar select:focus{outline:3px solid rgba(22,107,62,.16);border-color:#176b3e}
+.terminal-card{border:0;background:transparent;border-radius:0;box-shadow:none;backdrop-filter:none;overflow:visible}
+.grid,.json-grid{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+.panel{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.panel h2,.panel>p,.dropzone,.hero,.topbar,.stats,#resultsTable,.footer,.bubble-nav,.logs,.log,.hint-line,.switch,.switch-group,.brand-row{display:none!important}
+.panes{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+.panes>div{min-width:0}
+label.input-label{margin-bottom:7px;color:#40584a;font:650 13px/1.4 system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:0;text-transform:none}
+textarea{min-height:320px;resize:vertical;border:1px solid #d3ddd5;border-radius:10px;background:#fff;color:#17231b;padding:14px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;box-shadow:0 1px 3px rgba(20,40,25,.04)}
+#forwardOutput,#reverseOutput,#jsonOutput,#linksJsonOutput{min-height:320px}
+textarea:focus{border-color:#176b3e;box-shadow:0 0 0 3px rgba(23,107,62,.12)}
+.actions,.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.action-row .controls{margin:14px 0 0}
+.btn,.file-btn{min-height:40px;padding:9px 13px;border:1px solid #d3ddd5;border-radius:9px;background:#fff;color:#203b2a;font:600 13px system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:0;box-shadow:none;transition:background .15s,border-color .15s}
+.btn:hover,.file-btn:hover{transform:none;box-shadow:none;border-color:#9bb8a4;background:#f7faf7}
+.btn.primary,.file-btn.primary{border-color:#176b3e;background:#176b3e;color:#fff}
+.btn.primary:hover,.file-btn.primary:hover{background:#125a33}
+.btn.secondary{border-color:#d3ddd5;background:#edf4ef;color:#19442c}
+.btn.bad{border-color:#d3ddd5;background:#fff;color:#40584a}
+.json-index-controls{margin:0}
+.json-index-controls select{min-height:38px;border-color:#d3ddd5;border-radius:8px;background:#fff;color:#203b2a;font:13px system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+#conversionStatus{margin:12px 0 0;padding:9px 11px;border:1px solid #efc8a9;border-radius:8px;background:#fff8f1;color:#8a3d12;font-size:13px;line-height:1.45}
+#conversionStatus[hidden]{display:none!important}
+.toast{border-color:#d3ddd5;background:#193b28;color:#fff;font:13px system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  .wrap{width:calc(100% - 24px);padding:18px 0 28px}
+  .mode-bar{grid-template-columns:1fr auto;gap:8px 12px;margin-bottom:18px}
+  .mode-bar h1{grid-column:1/-1;font-size:20px}
+  .mode-bar select{min-width:0}
+  .panes{grid-template-columns:1fr;gap:14px}
+  textarea{min-height:190px}
+  #forwardOutput,#reverseOutput,#jsonOutput,#linksJsonOutput{min-height:190px}
+  .actions,.controls{gap:7px}
+  .btn,.file-btn{min-height:38px;padding:8px 10px;font-size:12px}
+}
 </style>
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#060d09"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <main class="wrap">
+  <section class="mode-bar" aria-label="Conversion mode">
+    <h1>NPVT Converter</h1>
+    <label for="conversionMode">Conversion</label>
+    <select id="conversionMode" aria-label="Choose conversion mode">
+      <option value="npvtToLinks">NPVT / JSON → Links</option>
+      <option value="linksToNpvt">Links → NPVT</option>
+      <option value="jsonTools">JSON → Links / NPVT</option>
+      <option value="linksToJsonTools">Links / NPVT → JSON</option>
+    </select>
+  </section>
+  <p id="conversionStatus" role="status" aria-live="polite" hidden></p>
   <section class="hero">
     <div class="hero-copy">
       <div class="kicker">privacy-first / single-file / terminal converter</div>
@@ -916,7 +972,7 @@ function linkToNpvParsedProfile(link){
   throw new Error(`unsupported NPV Tunnel protocol: ${proto || 'unknown'}`);
 }
 function isUuidLike(v){
-  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(v || '').trim());
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(v || '').trim());
 }
 function isAdvancedVlessEncryption(v){
   const s = String(v || '').trim().toLowerCase();
@@ -1005,6 +1061,13 @@ function buildXrayStreamSettings(p){
       idle_timeout: 60,
       health_check_timeout: 20
     };
+  }
+  if (network === 'http') {
+    const hosts = String(p.host || '').split(',').map(host => host.trim()).filter(Boolean);
+    const http = {};
+    if (p.path) http.path = p.path;
+    if (hosts.length) http.host = hosts;
+    stream.httpSettings = http;
   }
   if (network === 'tcp') {
     const headerType = firstValue(p.headerType, 'none');
@@ -1316,7 +1379,7 @@ function streamSettingsToProfile(stream={}) {
     tls && Object.keys(tls).length ? 'tls' : '',
     'none'
   );
-  const network = normalizeNetworkId(firstValue(stream.network, stream.net, ws.path !== undefined ? 'ws' : '', grpc.serviceName !== undefined ? 'grpc' : '', 'tcp'));
+  const network = normalizeNetworkId(firstValue(stream.network, stream.net, ws.path !== undefined ? 'ws' : '', grpc.serviceName !== undefined ? 'grpc' : '', http.path !== undefined || http.host !== undefined ? 'http' : '', 'tcp'));
   return {
     network,
     security,
@@ -1502,7 +1565,7 @@ function addParam(arr, key, val) {
   if (val === undefined || val === null || val === '') return;
   arr.push(`${encodeURIComponent(key)}=${encodeURIComponent(String(val))}`);
 }
-function isUuid(s) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(s || '')); }
+function isUuid(s) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(s || '')); }
 
 function normalizedProfile(p, fallbackName='') {
   p = p || {};
@@ -1640,12 +1703,12 @@ function profileToLink(p, fallbackName='') {
     if (n.shortId) addParam(q, 'sid', n.shortId);
     if (n.spiderX) addParam(q, 'spx', n.spiderX);
     if (n.alpn) addParam(q, 'alpn', n.alpn);
-    if (n.hostHeader && (n.network === 'ws' || n.network === 'httpupgrade' || n.network === 'splithttp')) addParam(q, 'host', n.hostHeader);
+    if (n.hostHeader && (n.network === 'ws' || n.network === 'http' || n.network === 'httpupgrade' || n.network === 'splithttp')) addParam(q, 'host', n.hostHeader);
     if (n.path) addParam(q, 'path', n.path);
     if (n.serviceName || n.network === 'grpc') addParam(q, 'serviceName', n.serviceName);
     if (n.authority && n.network === 'grpc') addParam(q, 'authority', n.authority);
     if (n.insecure) addParam(q, 'allowInsecure', '1');
-    return `vless://${enc(n.id)}@${n.host}:${n.port}${q.length ? '?' + q.join('&') : ''}#${tag}`;
+    return `vless://${enc(n.id)}@${formatUriHost(n.host)}:${n.port}${q.length ? '?' + q.join('&') : ''}#${tag}`;
   }
   if (protocol === 'vmess') {
     if (!n.id) throw new Error('missing UUID/password');
@@ -1675,22 +1738,22 @@ function profileToLink(p, fallbackName='') {
     addParam(q, 'security', n.security && n.security !== 'none' ? n.security : 'tls');
     if (n.sni) addParam(q, 'sni', n.sni);
     if (n.fp) addParam(q, 'fp', n.fp);
-    if (n.hostHeader && (n.network === 'ws' || n.network === 'httpupgrade' || n.network === 'splithttp')) addParam(q, 'host', n.hostHeader);
+    if (n.hostHeader && (n.network === 'ws' || n.network === 'http' || n.network === 'httpupgrade' || n.network === 'splithttp')) addParam(q, 'host', n.hostHeader);
     if (n.path) addParam(q, 'path', n.path);
     if (n.alpn) addParam(q, 'alpn', n.alpn);
     if (n.authority && n.network === 'grpc') addParam(q, 'authority', n.authority);
     if (n.insecure) addParam(q, 'allowInsecure', '1');
-    return `trojan://${enc(n.id)}@${n.host}:${n.port}${q.length ? '?' + q.join('&') : ''}#${tag}`;
+    return `trojan://${enc(n.id)}@${formatUriHost(n.host)}:${n.port}${q.length ? '?' + q.join('&') : ''}#${tag}`;
   }
   if (protocol === 'ss') {
     const method = n.method && n.method !== 'none' ? n.method : 'aes-128-gcm';
     if (!n.id) throw new Error('missing Shadowsocks password');
     const userInfo = base64UrlUtf8(`${method}:${n.id}`);
-    return `ss://${userInfo}@${n.host}:${n.port}#${tag}`;
+    return `ss://${userInfo}@${formatUriHost(n.host)}:${n.port}#${tag}`;
   }
   if (protocol === 'socks') {
     const auth = n.username && n.password ? `${enc(n.username)}:${enc(n.password)}@` : '';
-    return `socks://${auth}${n.host}:${n.port}#${tag}`;
+    return `socks://${auth}${formatUriHost(n.host)}:${n.port}#${tag}`;
   }
   throw new Error('unknown protocol');
 }
@@ -1838,7 +1901,15 @@ function buildCompleteNPVTContainer(linkItems){
   return buildCompleteNPVTContainerFromProfiles(buildNpvProfileList(linkItems));
 }
 function escapeHtml(s){return String(s ?? '').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-function setLog(id, lines){$(id).textContent = Array.isArray(lines) ? lines.join('\n') : String(lines ?? '');}
+function setLog(id, lines){
+  const text = Array.isArray(lines) ? lines.join('\n') : String(lines ?? '');
+  $(id).textContent = text;
+  const status = $('conversionStatus');
+  if (!status) return;
+  const issue = text.split('\n').find(line => /warnings?\s*:\s*[1-9]\d*|error|failed|unsupported|not found|no supported|input is empty|no json configs generated/i.test(line));
+  status.textContent = issue ? issue.trim().slice(0, 220) : '';
+  status.hidden = !issue;
+}
 function toast(msg='Done.'){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);}
 function downloadText(filename, text, type='text/plain;charset=utf-8'){
   const blob = new Blob([text], {type});
@@ -2764,6 +2835,23 @@ document.addEventListener('keydown',e=>{
 
 renderForward();
 renderReverse();
+
+const conversionMode = $('conversionMode');
+const modePanels = ['npvtToLinks','linksToNpvt','jsonTools','linksToJsonTools'];
+function selectConversionMode(mode){
+  if (!modePanels.includes(mode)) mode = 'npvtToLinks';
+  modePanels.forEach(id => { $(id).hidden = id !== mode; });
+  const isJsonMode = mode === 'jsonTools' || mode === 'linksToJsonTools';
+  document.querySelector('.grid').hidden = isJsonMode;
+  $('jsonConversionGrid').hidden = !isJsonMode;
+  $('conversionStatus').textContent = '';
+  $('conversionStatus').hidden = true;
+}
+const shortcutModes = {npvt2v2ray:'npvtToLinks',v2ray2npvt:'linksToNpvt'};
+const requestedMode = shortcutModes[new URLSearchParams(location.search).get('mode') || ''];
+if (requestedMode) conversionMode.value = requestedMode;
+conversionMode.addEventListener('change', () => selectConversionMode(conversionMode.value));
+selectConversionMode(conversionMode.value);
 
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
