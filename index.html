@@ -229,6 +229,9 @@ body:before,body:after,.orb{display:none!important}
 .wrap{width:min(1120px,calc(100% - 32px));padding:28px 0 40px}
 .mode-bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(240px,360px);gap:14px;align-items:center;margin-bottom:22px}
 .mode-bar h1{margin:0;color:#163322;font:700 22px/1.2 system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:-.03em;text-shadow:none}
+.developer-signature{display:flex;justify-content:center;align-items:center;gap:9px;margin:34px 0 0;padding:16px 0 2px;border-top:1px solid #e1e9e3;color:#819086;font-size:12px;line-height:1.4}
+.developer-signature .signature-role{display:inline-flex;align-items:center;padding:5px 9px;border:1px solid #a9cdb2;border-radius:999px;background:#e1f0e5;color:#285d39;font:700 10px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em;box-shadow:0 1px 2px rgba(34,91,51,.08)}
+.developer-signature .signature-name{color:#315d3e;font-weight:600;letter-spacing:.01em}
 .mode-bar label{color:#40584a;font-size:13px;font-weight:650}
 .mode-bar select{width:100%;min-height:44px;border:1px solid #cbd6ce;border-radius:10px;background:#fff;color:#18291e;padding:9px 12px;font:500 14px system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 .mode-bar select:focus{outline:3px solid rgba(22,107,62,.16);border-color:#176b3e}
@@ -259,7 +262,7 @@ textarea:focus{border-color:#176b3e;box-shadow:0 0 0 3px rgba(23,107,62,.12)}
 @media(max-width:700px){
   .wrap{width:calc(100% - 24px);padding:18px 0 28px}
   .mode-bar{grid-template-columns:1fr auto;gap:8px 12px;margin-bottom:18px}
-  .mode-bar h1{grid-column:1/-1;font-size:20px}
+  .mode-bar h1{font-size:20px}
   .mode-bar select{min-width:0}
   .panes{grid-template-columns:1fr;gap:14px}
   textarea{min-height:190px}
@@ -498,8 +501,9 @@ textarea:focus{border-color:#176b3e;box-shadow:0 0 0 3px rgba(23,107,62,.12)}
       </div>
     </section>
   </section>
-  <footer class="footer">
-    <span>Developed by : Majid Ranjbar</span>
+  <footer class="developer-signature" aria-label="Developer credit">
+    <span class="signature-role">developer</span>
+    <span class="signature-name">Majid Ranjbar</span>
   </footer>
 </main>
 <div class="toast" id="toast">Done.</div>
